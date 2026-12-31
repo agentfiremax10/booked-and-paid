@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agentfiremax10.github.io/booked-and-paid/sitemap.xml
