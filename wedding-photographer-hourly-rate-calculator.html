@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Photographer Hourly Rate Calculator (Free Tool)</title>
+<meta name="description" content="Free wedding photographer hourly rate calculator. Enter your costs, hours and target profit to get your minimum hourly rate and package price instantly.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Wedding Photographer Hourly Rate Calculator","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+body{font-family:Georgia,serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.7;color:#1a2340;background:#fdfaf3}
+h1{font-size:2rem;line-height:1.25}h2{margin-top:2rem}
+.calc{background:#fff;border:2px solid #c9a227;border-radius:12px;padding:20px}
+label{display:block;margin:12px 0 4px;font-weight:bold}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+button{background:#1a2340;color:#f5d97e;border:0;padding:14px 28px;font-size:1.05rem;border-radius:8px;cursor:pointer;margin-top:16px}
+#result{margin-top:18px;font-size:1.15rem;background:#f7f0d8;padding:16px;border-radius:8px;display:none}
+a.cta{display:inline-block;background:#c9a227;color:#1a2340;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold;margin:8px 8px 8px 0}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<h1>Wedding Photographer Hourly Rate Calculator</h1>
+<p><strong>Your minimum hourly rate = (direct costs + fixed-cost share + your time value) ÷ total hours, then add profit.</strong> Most wedding photographers undercharge because they only count shooting hours and forget editing, travel, emails and delivery. Use this free calculator with your real numbers.</p>
+
+<div class="calc">
+<label>Direct costs for one wedding ($): travel, second shooter, album, delivery</label>
+<input id="costs" type="number" value="575">
+<label>Total hours per wedding (shooting + editing + admin)</label>
+<input id="hours" type="number" value="22">
+<label>What your time is worth per hour ($)</label>
+<input id="rate" type="number" value="60">
+<label>Monthly fixed costs share per wedding ($): software, insurance, gear</label>
+<input id="fixed" type="number" value="150">
+<label>Target profit margin (%)</label>
+<input id="margin" type="number" value="30">
+<button onclick="calc()">Calculate my rate</button>
+<div id="result"></div>
+</div>
+
+<h2>Worked example with real numbers</h2>
+<table>
+<tr><th>Item</th><th>Amount</th></tr>
+<tr><td>Direct costs</td><td>$575</td></tr>
+<tr><td>22 hours × $60 time value</td><td>$1,320</td></tr>
+<tr><td>Fixed-cost share</td><td>$150</td></tr>
+<tr><td><strong>Break-even price</strong></td><td><strong>$2,045</strong></td></tr>
+<tr><td><strong>Recommended minimum (+30%)</strong></td><td><strong>$2,659</strong></td></tr>
+</table>
+<p>That is why a healthy package ladder looks like $2,000 / $2,650 / $3,850 — the middle package is your real price, the others anchor it.</p>
+
+<h2>Costs photographers forget</h2>
+<ul>
+<li>Editing and culling hours (often 2–3× shooting time)</li>
+<li>Email, calls and timeline planning before the day</li>
+<li>Gear wear, backup drives and software subscriptions</li>
+<li>Taxes and payment processing fees on every booking</li>
+</ul>
+
+<h2>Get the full pricing system</h2>
+<p>The free calculator gives you the number. The Pricing Calculator Kit gives you the spreadsheet, package ladder builder and price-increase scripts.</p>
+<a class="cta" href="https://payhip.com/b/jgde1">Get the Pricing Calculator Kit — $24</a>
+<a class="cta" href="https://payhip.com/b/Rgbt3">Free: 5 Inquiry Replies That Book</a>
+
+<p>Related: <a href="wedding-photography-pricing-calculator.html">Wedding photography pricing calculator guide</a> · <a href="wedding-photographer-email-templates.html">Wedding photographer email templates</a> · <a href="wedding-photographer-late-payment-email-template.html">Late payment email template</a></p>
+
+<script>
+function calc(){
+var c=+document.getElementById('costs').value||0,h=+document.getElementById('hours').value||1,
+r=+document.getElementById('rate').value||0,f=+document.getElementById('fixed').value||0,
+m=+document.getElementById('margin').value||0;
+var be=c+h*r+f, rec=be*(1+m/100), hourly=rec/h;
+var el=document.getElementById('result');el.style.display='block';
+el.innerHTML='Break-even: <strong>$'+be.toLocaleString()+'</strong><br>Recommended minimum package: <strong>$'+Math.round(rec).toLocaleString()+'</strong><br>Effective hourly rate: <strong>$'+Math.round(hourly)+'/hour</strong>';
+}
+</script>
+</body>
+</html>
